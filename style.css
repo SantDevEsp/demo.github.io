@@ -1,0 +1,224 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding-bottom: 70px;
+        }
+
+        .title-section {
+            position: relative;
+            text-align: center;
+            padding: 60px 20px;
+            color: #f7fee7;
+            font-size: 3rem;
+            overflow: hidden;
+            background-color: #669a99;
+        }
+
+        .title-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('./img/Logo/logo2.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.3; /* Ajusta la opacidad aquí (0.1 muy opaco, 0.9 menos opaco) */
+            z-index: 0;
+        }
+        .title-section h1,
+        .title-section h2 {
+            position: relative;
+            z-index: 1;
+            margin: 10px 0;
+        }
+
+        .title-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .title-section h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+        }
+
+        .menu-section {
+            display: flex;
+            gap: 1rem;
+            padding: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .menu-section button {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            background-color: #14b8a6;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .menu-section button:hover {
+            background-color: #75aaa9;
+            font-weight: 500;
+        }
+
+        .menu-section button.active {
+            background-color: #e74c3c;
+        }
+
+        /** Titulo de la categoria **/
+        .category-title .text-category{
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0F766E;
+        }
+
+        .items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .item-card:hover {
+            border: 2px solid #669a99;
+            box-shadow: 0 4px 16px rgba(102, 154, 153, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .item-card img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .item-card h3 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .item-card p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .item-card .precio {
+            background-color: #0f766e;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            font-size: 1rem;
+        }
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+
+        footer .heart {
+            color: #e74c3c;
+            font-size: 1.1rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Botón flotante de reservas */
+        .btn-reservas {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            bottom: 80px; /* Por encima del footer */
+            right: 15px; /* Al lado izquierdo */
+            background-color: #669a99;
+            color: white;
+            padding: 8px 15px; /* Más pequeño */
+            border-radius: 50px;
+            font-size: 0.8rem; /* Texto más pequeño */
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-decoration: none;
+        }
+        .btn-reservas:hover {
+            background-color: #557877;
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Responsive: 1 columna en móviles */
+        @media (max-width: 768px) {
+            .items-container {
+                grid-template-columns: 1fr;
+            }
+
+            .title-section h1 {
+                font-size: 2.5rem;
+            }
+            .menu-section {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .menu-section button {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            /* Solo visible en móviles */
+            .btn-reservas {
+                display: inline-flex;
+                align-items: center;
+            }
+        }
